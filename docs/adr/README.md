@@ -21,6 +21,7 @@ Uma decisão aceita não é reescrita. Se mudar, um novo ADR substitui o anterio
 | [0014](0014-registro-dos-testes-como-uat.md) | Testes registrados como testes de aceitação | Aceita |
 | [0015](0015-limite-de-tamanho-no-agente.md) | Limite de tamanho dos pedidos ao agente | Aceita |
 | [0016](0016-diario-na-entrega.md) | Publicar o diário do aluno | Aceita |
+| [0017](0017-autoria-privada-no-historico.md) | Publicar o histórico sem dados pessoais | Aceita |
 
 A partir do ADR-0005, cada registro também ensina o conceito: o que precisa ser feito,
 por que é um problema, prós e contras, e se vale resolver.

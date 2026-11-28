@@ -96,7 +96,7 @@ flowchart LR
 | H7.7 | [Testes de aceitação](../uat/README.md) executados e registrados | ✅ |
 | H7.8 | Limite de tamanho dos pedidos ao agente ([ADR-0015](../adr/0015-limite-de-tamanho-no-agente.md)) | ✅ |
 | H7.9 | Diário revisado e incluído na entrega ([ADR-0016](../adr/0016-diario-na-entrega.md)) | ✅ |
-| H7.10 | E-mail pessoal e primeiro nome fora do histórico a publicar | ⬜ |
+| H7.10 | E-mail pessoal e primeiro nome fora do histórico a publicar ([ADR-0017](../adr/0017-autoria-privada-no-historico.md)) | ✅ |
 
 ## Decisões das etapas seguintes
 | Etapa | Pergunta | Registro | Situação |

@@ -4,7 +4,7 @@
 
 **Objetivo:** quem nunca viu o projeto consegue colocá-lo no ar seguindo só o README.
 
-**Execução:** 2026-11-28, por Claude Code, no Windows com Python 3.14.6, sobre o commit `038fd52`.
+**Execução:** 2026-11-28, por Claude Code, no Windows com Python 3.14.6, sobre o commit `e38c74b` (identificado como `038fd52` quando o teste rodou; ver ADR-0017).
 Um roteiro automatizado repetiu os comandos da seção "Como rodar" (variante Git Bash).
 
 | # | Ação | Esperado | Obtido | |

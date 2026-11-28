@@ -1,12 +1,13 @@
 # Registro de execução dos testes de aceitação
 
-Documento gerado por `testes/uat.py`. Não edite à mão: gere de novo.
+Documento gerado por `testes/uat.py`. Não edite os resultados à mão: gere de novo.
+Única alteração manual: o código da versão, atualizado depois da reescrita do histórico.
 
 | Item | Valor |
 |---|---|
 | Início | 2026-11-28 18:10 (horário da máquina) |
 | Duração | 11 minutos |
-| Versão do código (commit) | `038fd52` |
+| Versão do código (commit) | `e38c74b` (identificado como `038fd52` quando o teste rodou; ver ADR-0017) |
 | Ambiente | Windows 10, Python 3.14.6 |
 | Executado por | Claude Code (execução automatizada) |
 | Resultado | **17 de 17 cenários passaram** |
