@@ -1,6 +1,6 @@
 # ADR-0013: O que o agente faz nas situações que o desafio não descreve
 
-- **Situação:** tomada durante o trabalho autônomo, **para revisão**
+- **Situação:** aceita (tomada durante o trabalho autônomo; aprovada na revisão de 2026-11-27)
 - **Data:** 2026-11-27
 
 ## Entenda o conceito

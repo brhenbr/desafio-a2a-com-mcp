@@ -14,7 +14,7 @@ stateDiagram-v2
     S --> W
     S --> F : interrompido por reinício
     W --> C : reserva criada
-    W --> F : erro, formato inválido, comprovante recusado,\nespecialista fora ou reinício
+    W --> F : erro ou interrupção
     W --> I : precisa de escolha (primeira vez ou lista mudou)
     I --> I : escolha fora da lista
     I --> W : escolha válida ou recusa
@@ -27,6 +27,7 @@ stateDiagram-v2
 (Os nomes oficiais começam com `TASK_STATE_`.)
 
 **Como ler**
+- `WORKING` leva a `FAILED` quando há erro de regra, formato inválido, comprovante recusado, especialista fora do ar ou reinício.
 - `INPUT_REQUIRED` é uma **pausa**: o pedido continua vivo.
 - `COMPLETED`, `FAILED` e `CANCELED` são **finais**: o pedido não sai deles, e novas mensagens são recusadas.
 - Na recusa, o pedido passa por `WORKING`: o agente avisa o especialista antes de cancelar.

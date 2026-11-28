@@ -107,8 +107,7 @@ flowchart LR
 ## Pendências abertas
 | Pendência | Quando |
 |---|---|
-| Revisar o [ADR-0013](../adr/0013-comportamento-do-agente-fora-do-roteiro.md) | antes da E7 |
-| Conexão cortada em 2 ocasiões nos testes, sem causa identificada ([detalhe](aceite.md#observações)) | decidir antes da E7 |
+| Conexão cortada em 2 ocasiões nos testes, sem causa identificada ([detalhe](aceite.md#observações)) | aceita como pendência; seguir observando |
 | Limpeza dos pedidos antigos na gaveta | uso real (fora desta entrega) |
 
 ## Combinado de autonomia

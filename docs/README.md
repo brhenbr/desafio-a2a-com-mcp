@@ -5,5 +5,5 @@
 | [Controle do projeto](projeto/controle.md) | O que será feito, em que ordem e em que ponto estamos |
 | [Decisões (ADRs)](adr/README.md) | O que foi decidido e por quê |
 | [Desenhos](diagramas/README.md) | Como o sistema funciona |
-
-O manual do produto entra aqui na última etapa, antes da publicação.
+| [Manual do produto](manual.md) | Como usar, integrar e manter no ar |
+| [Testes de aceitação](uat/README.md) | O produto faz o que foi combinado? |
