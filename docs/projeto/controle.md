@@ -74,6 +74,8 @@ flowchart LR
 | H5.3 | cancelar quando o usuário recusa | 32 | ⬜ |
 | H5.4 | não reabrir um pedido encerrado | 31 | ⬜ |
 | H5.5 | não misturar pedidos pausados nem mostrar o comprovante | 33, 34 | ⬜ |
+| H5.6 | manter os pedidos após reiniciar o agente, com os cuidados do ADR-0008 | teste próprio | ⬜ |
+| H5.7 | tratar comprovante vencido e alternativas que mudaram (ADR-0009 e 0010) | teste próprio | ⬜ |
 
 ## E6 · Prova final
 | História | O que entrega | Situação |
@@ -92,12 +94,15 @@ flowchart LR
 | H7.5 | Teste a partir de uma cópia limpa, seguindo só o README | ⬜ |
 | H7.6 | Publicação no GitHub, **somente após aprovação** | 🔷 |
 
-## Decisões que virão
-| Quando | Pergunta |
-|---|---|
-| E2 | Usar o mecanismo de pergunta pronto da biblioteca ou montar um próprio? |
-| E2 | Como proteger o comprovante e por quanto tempo ele vale (5 a 30 minutos)? |
-| E4 | Usar a biblioteca oficial do A2A ou escrever essa camada? |
-| E5 | Onde guardar os pedidos em andamento? |
-| E5 | O que acontece se o comprovante vencer enquanto o pedido está pausado? |
-| E5 | O que acontece se a alternativa for ocupada por outra pessoa antes da resposta? |
+## Decisões das etapas seguintes
+| Etapa | Pergunta | Registro | Situação |
+|---|---|---|---|
+| E2 | Como montar a pergunta de volta? | [ADR-0005](../adr/0005-mecanismo-da-pergunta-de-volta.md) | ✅ |
+| E2 | Como proteger o comprovante e quanto tempo ele vale? | [ADR-0006](../adr/0006-lacre-e-validade-do-comprovante.md) | ✅ |
+| E4 | Como construir o lado A2A? | [ADR-0007](../adr/0007-lado-a2a-do-agente.md) | 🔷 falta confirmar o ajuste |
+| E5 | Onde guardar os pedidos? | [ADR-0008](../adr/0008-onde-guardar-pedidos.md) | ✅ |
+| E5 | E se o comprovante vencer? | [ADR-0009](../adr/0009-comprovante-vencido.md) | ✅ |
+| E5 | E se as alternativas mudarem? | [ADR-0010](../adr/0010-alternativa-ocupada-antes-da-resposta.md) | ✅ |
+
+## Combinado de autonomia
+Construção sem acompanhamento até o fim da **E6**, a partir da confirmação do ADR-0007. Sem publicação.
