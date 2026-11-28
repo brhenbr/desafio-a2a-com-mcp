@@ -114,6 +114,22 @@ combinações, a segunda resposta só foi tratada depois da primeira, com no má
 **As duas ocorrências continuam sem causa identificada.** Uma conexão recusada apareceria no teste como `errors`,
 e não como `failures`: por isso a segunda ocorrência não explica a primeira.
 
+### As falhas afetam a entrega ou a segurança? (2026-11-28)
+
+| Medição | Resultado |
+|---|---|
+| Corretor do desafio, completo, com os dois programas recém-iniciados a cada vez | 62 execuções, 2.232 verificações, nenhuma falha |
+| Testes de proteção e de recuperação (14 testes, 6 rodadas) | 84 execuções, nenhuma falha |
+
+**Leitura:** não apareceu evidência de que as falhas intermitentes impeçam a entrega ou causem erro grave de segurança.
+**Isso não é uma prova.** Sem a causa:
+- uma das conexões cortadas ocorreu em um passo do roteiro do avaliador (passo 13), portanto pode acontecer na correção;
+  nas execuções completas do roteiro feitas depois, não voltou;
+- o teste que falhou uma vez não foi identificado, e por isso não dá para saber se ele tratava de uma proteção.
+
+As limitações de segurança conhecidas (sem identificação de usuários, sem HTTPS) não são falhas intermitentes:
+estão declaradas no [manual](../manual.md#8-segurança-e-limites), e a autenticação está fora do escopo do desafio.
+
 ## Tempo de resposta
 | Medida (nesta máquina) | Valor |
 |---|---|

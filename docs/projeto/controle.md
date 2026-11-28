@@ -112,7 +112,7 @@ flowchart LR
 | Pendência | Quando |
 |---|---|
 | Conexão cortada em 2 ocasiões nos testes, sem causa identificada ([detalhe](aceite.md#observações)) | aceita como pendência; seguir observando |
-| 1 teste falhou uma vez sem ser identificado e 1 conexão foi recusada ([detalhe](aceite.md#observações)) | informar o responsável antes do push |
+| 1 teste falhou uma vez sem ser identificado e 1 conexão foi recusada ([detalhe](aceite.md#observações)) | informado; [medições](aceite.md#as-falhas-afetam-a-entrega-ou-a-segurança-2026-11-28) feitas, causa em aberto |
 | Consulta a falhas conhecidas das bibliotecas: não feita, por decisão do responsável (tempo) | antes de uso real |
 | Limpeza dos pedidos antigos na gaveta | uso real (fora desta entrega) |
 

@@ -28,6 +28,10 @@ confirmar que o critério continua atendido.
 **Resultado da nova execução (2026-11-28):** UAT-01 a UAT-17 passaram. No UAT-18, a instalação passou, e um teste do
 projeto falhou uma vez, sem ser identificado.
 
+**Condição acrescentada em 2026-11-28:** avançar se as falhas intermitentes não atrapalharem a entrega ao professor
+nem causarem erro grave de segurança; caso contrário, corrigir. As medições e o que elas não provam estão nos
+[critérios de aceite](../projeto/aceite.md#as-falhas-afetam-a-entrega-ou-a-segurança-2026-11-28).
+
 ## Pontos para avaliar na aceitação
 Os cenários passaram. Estes comportamentos aparecem no registro e merecem uma decisão consciente:
 

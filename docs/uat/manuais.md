@@ -43,5 +43,5 @@ A suspeita era a existência de dois desenhadores (o embutido no VS Code e a ext
 | # | Ação | Esperado | Obtido | |
 |---|---|---|---|---|
 | 1 | Conferir os desenhos no VS Code | Exibidos e legíveis | Todos os existentes na conferência foram vistos e aprovados | ✅ |
-| 2 | Conferir o desenho do [diário 07](../diario/07-pensar-como-um-invasor.md), criado depois dessa conferência | Exibido e legível | | ☐ |
+| 2 | Conferir o desenho do [diário 07](../diario/07-pensar-como-um-invasor.md), criado depois dessa conferência | Exibido e legível | Aprovado pelo responsável em 2026-11-28 | ✅ |
 | 3 | Depois da publicação, conferir os desenhos no GitHub | Exibidos e legíveis | | ☐ |
