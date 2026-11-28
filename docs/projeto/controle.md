@@ -20,7 +20,7 @@ flowchart LR
     E6 --> E7["E7 Entrega"]
 
     classDef feito fill:#2e7d32,color:#fff,stroke:#1b5e20
-    class E0 feito
+    class E0,E1,E2 feito
 ```
 
 ## E0 · Fundação
@@ -36,20 +36,20 @@ flowchart LR
 ## E1 · Especialista em salas (servidor MCP)
 | História | Como quem usa, eu quero... | Verificações | Situação |
 |---|---|---|---|
-| H1.1 | um serviço no ar que exija identificação em todo pedido e anote cada um | 4, 5 | ⬜ |
-| H1.2 | ver a lista de salas | 1, 2, 3 | ⬜ |
-| H1.3 | ler a política de uso | 7, 8 | ⬜ |
-| H1.4 | consultar se uma sala está livre, respeitando as regras de uso | 10, 11, 12 | ⬜ |
-| H1.5 | reservar uma sala livre e ser avisado de pedidos inválidos | 6, 9 | ⬜ |
+| H1.1 | um serviço no ar que exija identificação em todo pedido e anote cada um | 4, 5 | ✅ |
+| H1.2 | ver a lista de salas | 1, 2, 3 | ✅ |
+| H1.3 | ler a política de uso | 7, 8 | ✅ |
+| H1.4 | consultar se uma sala está livre, respeitando as regras de uso | 10, 11, 12 | ✅ |
+| H1.5 | reservar uma sala livre e ser avisado de pedidos inválidos | 6, 9 | ✅ |
 
 ## E2 · Pergunta de volta
 | História | Como quem usa, eu quero... | Verificações | Situação |
 |---|---|---|---|
-| H2.1 | receber alternativas quando a sala está ocupada | 13, 14 | 🔷 |
-| H2.2 | ser avisado quando não há alternativa | 20 | ⬜ |
-| H2.3 | um comprovante que não possa ser adulterado e que sobreviva a um reinício | 17, 18 | 🔷 |
-| H2.4 | não receber perguntas se não sei respondê-las | 15 | ⬜ |
-| H2.5 | responder (aceitando ou recusando) e ver o pedido concluído | 16, 19 | ⬜ |
+| H2.1 | receber alternativas quando a sala está ocupada | 13, 14 | ✅ |
+| H2.2 | ser avisado quando não há alternativa | 20 | ✅ |
+| H2.3 | um comprovante que não possa ser adulterado e que sobreviva a um reinício | 17, 18 | ✅ |
+| H2.4 | não receber perguntas se não sei respondê-las | 15 | ✅ |
+| H2.5 | responder (aceitando ou recusando) e ver o pedido concluído | 16, 19 | ✅ |
 
 ## E3 · Agente por dentro (cliente do especialista)
 | História | O agente precisa... | Verificações | Situação |
@@ -99,10 +99,10 @@ flowchart LR
 |---|---|---|---|
 | E2 | Como montar a pergunta de volta? | [ADR-0005](../adr/0005-mecanismo-da-pergunta-de-volta.md) | ✅ |
 | E2 | Como proteger o comprovante e quanto tempo ele vale? | [ADR-0006](../adr/0006-lacre-e-validade-do-comprovante.md) | ✅ |
-| E4 | Como construir o lado A2A? | [ADR-0007](../adr/0007-lado-a2a-do-agente.md) | 🔷 falta confirmar o ajuste |
+| E4 | Como construir o lado A2A? | [ADR-0007](../adr/0007-lado-a2a-do-agente.md) | ✅ |
 | E5 | Onde guardar os pedidos? | [ADR-0008](../adr/0008-onde-guardar-pedidos.md) | ✅ |
 | E5 | E se o comprovante vencer? | [ADR-0009](../adr/0009-comprovante-vencido.md) | ✅ |
 | E5 | E se as alternativas mudarem? | [ADR-0010](../adr/0010-alternativa-ocupada-antes-da-resposta.md) | ✅ |
 
 ## Combinado de autonomia
-Construção sem acompanhamento até o fim da **E6**, a partir da confirmação do ADR-0007. Sem publicação.
+Construção sem acompanhamento até o fim da **E6** (ADR-0007 confirmado). Sem publicação.

@@ -1,6 +1,6 @@
 # ADR-0007: Biblioteca oficial do A2A, com um ajuste de versão na entrada
 
-- **Situação:** proposta, aguardando confirmação do ajuste
+- **Situação:** aceita (ajuste confirmado em 2026-11-27)
 - **Data:** 2026-11-27
 
 ## Entenda o conceito
@@ -32,7 +32,7 @@ Resolver é obrigatório: sem isso, as verificações que enviam pedidos pelo A2
 | **Biblioteca + ajuste na entrada (recomendada)**: sem etiqueta, assumir 1.0 | Ajuste pequeno e isolado; mantém o controle de estados e os formatos prontos | Contraria a regra de que "sem etiqueta é 0.3": um cliente antigo sem etiqueta seria tratado como 1.0 |
 | Construir a camada | Controle total; sem dependência dessa biblioteca | Mais código e testes; garantir a aderência ao A2A passa a ser responsabilidade nossa |
 
-## Decisão proposta
+## Decisão
 Biblioteca oficial com o ajuste. Uma etiqueta **enviada** é respeitada: quem declarar 0.3 continua sendo recusado.
 O README explicará o ajuste e mostrará a evidência.
 
