@@ -87,12 +87,13 @@ flowchart LR
 ## E7 · Entrega
 | História | O que entrega | Situação |
 |---|---|---|
-| H7.1 | Manual do produto | ⬜ |
-| H7.2 | README com as quatro seções exigidas | ⬜ |
-| H7.3 | Revisão do que vai ficar público (sem senhas nem dados pessoais) | ⬜ |
-| H7.4 | Desenhos conferidos como imagem e refeitos se necessário (hoje falham ao abrir no VS Code) | ⬜ |
-| H7.5 | Teste a partir de uma cópia limpa, seguindo só o README | ⬜ |
+| H7.1 | Manual do produto | ✅ |
+| H7.2 | README com as quatro seções exigidas | ✅ |
+| H7.3 | Revisão do que vai ficar público (sem senhas nem dados pessoais) | ✅ |
+| H7.4 | Desenhos conferidos como imagem e refeitos se necessário ([UAT-19](../uat/manuais.md), depende do responsável) | 🔨 |
+| H7.5 | Teste a partir de uma cópia limpa, seguindo só o README | ✅ |
 | H7.6 | Publicação no GitHub, **somente após aprovação** | 🔷 |
+| H7.7 | [Testes de aceitação](../uat/README.md) executados e registrados (aceitação em aberto) | ✅ |
 
 ## Decisões das etapas seguintes
 | Etapa | Pergunta | Registro | Situação |

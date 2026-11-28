@@ -16,10 +16,20 @@ A aceitação cabe ao responsável pelo produto, depois de ler o registro.
 
 | Papel | Quem | Data | Decisão |
 |---|---|---|---|
-| Execução | Claude Code | 2026-11-27 | Ver o registro |
+| Execução | Claude Code | 2026-11-27 | UAT-01 a UAT-18 passaram; UAT-19 pendente |
 | Aceitação | _(preencher)_ | _(preencher)_ | ☐ Aceito ☐ Aceito com ressalvas ☐ Não aceito |
 
 **Ressalvas:** _(preencher)_
+
+## Pontos para avaliar na aceitação
+Os cenários passaram. Estes comportamentos aparecem no registro e merecem uma decisão consciente:
+
+| Ponto | Onde ver | Contexto |
+|---|---|---|
+| Mensagens de regra chegam com o prefixo técnico `Error executing tool reservar_sala:` | UAT-07, UAT-08 | O prefixo vem da biblioteca. O desafio o aceita, e o agente repassa a mensagem sem alterar |
+| Se as opções mudam, o sistema pergunta de novo | UAT-11 | Decisão do ADR-0010 |
+| Depois do prazo, a pessoa refaz o pedido | UAT-12 | Decisão do ADR-0009 |
+| Os desenhos ainda não foram conferidos | UAT-19 | Depende de olhar a tela |
 
 ## Como executar de novo
 Instale os dois projetos (`uv sync` em `servidor-mcp/` e em `agente/`). Depois, na raiz:

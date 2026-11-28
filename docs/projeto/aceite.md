@@ -16,6 +16,7 @@ cd testes && python -m unittest test_especialista test_agente
 | Corretor do desafio | 36 de 36 |
 | Roteiro do avaliador, passos 2 a 13 | Sem falhas |
 | Testes próprios | 26 de 26 |
+| [Testes de aceitação](../uat/README.md) | UAT-01 a UAT-18 passaram; UAT-19 (desenhos) pendente |
 | Cópia limpa do repositório com Python 3.10.19 | As três provas acima passaram |
 | Python 3.14.6 | 26 de 26 testes. Roteiro: 1 execução interrompida no passo 13 (ver Observações), depois 26 seguidas sem falhas |
 
@@ -78,7 +79,7 @@ cd testes && python -m unittest test_especialista test_agente
 | 36 verificações com saída 0 | ✅ | R4 |
 | `dados/`, `validador/` e `exemplos/` intactos | ✅ | Comparação com a versão inicial |
 | Mesmo pedido, mesmo resultado; sem biblioteca de LLM | ✅ | V36 e busca nas dependências travadas |
-| README com as quatro seções, comandos válidos em cópia limpa | ⬜ | Etapa 7 |
+| README com as quatro seções, comandos válidos em cópia limpa | ✅ | [UAT-18](../uat/manuais.md), com a ressalva de que o clone foi local |
 
 ## Observações
 - O especialista anuncia também a capacidade `prompts`, vazia, que a biblioteca declara por conta própria.
@@ -93,6 +94,7 @@ cd testes && python -m unittest test_especialista test_agente
   Tentativas de reproduzir, todas sem o corte: 26 rodadas seguidas do roteiro completo;
   2.560 pedidos ao especialista, com 160 reinícios, metade na configuração de rede comum;
   358 pedidos ao agente, com 8 reinícios; e novas execuções dos testes próprios.
+  Depois, na etapa 7, o corte também não apareceu nos testes em cópia limpa nem na execução dos UATs.
   **A causa não foi identificada.** Também não foi descartado que ela esteja no nosso código.
   Se aparecer na correção, a execução pode falhar.
 
