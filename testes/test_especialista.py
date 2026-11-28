@@ -3,7 +3,7 @@
 import time
 import unittest
 
-from apoio import especialista, mcp, opcoes, reservar, resposta_a
+from apoio import codigo_do_envio, especialista, mcp, opcoes, reservar, resposta_a
 
 
 class Base(unittest.TestCase):
@@ -124,6 +124,12 @@ class Datas(Base):
 
 
 class Transporte(Base):
+    def test_pedido_grande_demais_e_recusado(self):
+        url = f"http://127.0.0.1:{self.porta}/mcp"
+        status = codigo_do_envio(url, b" " * 1_100_000, {"Content-Type": "application/json"})
+        self.assertEqual(status, 413)
+        self.assertEqual(mcp(self.porta, "tools/list", {})[0], 200)
+
     def test_cabecalho_divergente_e_recusado(self):
         status, resposta = mcp(self.porta, "tools/list", {}, cabecalhos={"Mcp-Method": "tools/call"})
         self.assertEqual((status, resposta["error"]["code"]), (400, -32020))

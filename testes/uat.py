@@ -19,7 +19,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-from apoio import RAIZ, Processo, especialista, porta_livre, postar, reservar
+from apoio import RAIZ, Processo, codigo_do_envio, especialista, porta_livre, postar, reservar
 
 TRACE_ID = "4bf92f3577b34da6a3ce929d0e0e4736"
 CENARIOS = []
@@ -323,6 +323,13 @@ def protecoes(a):
         with erro:
             status = erro.code
     a.conferir("Chamar como uma página de outro endereço", "bloqueada (403)", status, status == 403)
+
+    url = f"http://127.0.0.1:{a.agente.porta}/a2a"
+    antes = a.arquivo.stat().st_size
+    status = codigo_do_envio(url, b" " * 5_000_000, {"Content-Type": "application/json"})
+    depois = a.arquivo.stat().st_size
+    a.conferir("Enviar um pedido de 5 MB ao agente", "recusado (413), sem gravar nada",
+               f"{status}; arquivo de pedidos com {antes} e depois {depois} bytes", status == 413 and antes == depois)
 
     a.passo("escolha=sala-fusca", "COMPLETED", tarefa=t)
     a.consultar(t)

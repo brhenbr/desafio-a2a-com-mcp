@@ -93,7 +93,10 @@ flowchart LR
 | H7.4 | Desenhos conferidos como imagem e refeitos se necessário ([UAT-19](../uat/manuais.md), depende do responsável) | 🔨 |
 | H7.5 | Teste a partir de uma cópia limpa, seguindo só o README | ✅ |
 | H7.6 | Publicação no GitHub, **somente após aprovação** | 🔷 |
-| H7.7 | [Testes de aceitação](../uat/README.md) executados e registrados (aceitação em aberto) | ✅ |
+| H7.7 | [Testes de aceitação](../uat/README.md) executados e registrados | ✅ |
+| H7.8 | Limite de tamanho dos pedidos ao agente ([ADR-0015](../adr/0015-limite-de-tamanho-no-agente.md)) | ✅ |
+| H7.9 | Diário revisado e incluído na entrega ([ADR-0016](../adr/0016-diario-na-entrega.md)) | ✅ |
+| H7.10 | E-mail pessoal e primeiro nome fora do histórico a publicar | ⬜ |
 
 ## Decisões das etapas seguintes
 | Etapa | Pergunta | Registro | Situação |
@@ -109,6 +112,7 @@ flowchart LR
 | Pendência | Quando |
 |---|---|
 | Conexão cortada em 2 ocasiões nos testes, sem causa identificada ([detalhe](aceite.md#observações)) | aceita como pendência; seguir observando |
+| Consulta a falhas conhecidas das bibliotecas: não feita, por decisão do responsável (tempo) | antes de uso real |
 | Limpeza dos pedidos antigos na gaveta | uso real (fora desta entrega) |
 
 ## Combinado de autonomia

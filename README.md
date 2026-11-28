@@ -16,6 +16,7 @@ Stack: Python, `mcp` 2.3.0 e `a2a-sdk` 1.3.1, com versões travadas em cada `pyp
 | Documentação | Conteúdo |
 |---|---|
 | [Manual do produto](docs/manual.md) | Como usar, integrar e manter no ar; limites |
+| [Diário do aluno](docs/diario/README.md) | Conceitos e lições do projeto, em linguagem simples |
 | [Desenhos](docs/diagramas/README.md) | C4, estados e sequência |
 | [Decisões (ADRs)](docs/adr/README.md) | O que foi decidido e por quê |
 | [Testes de aceitação](docs/uat/README.md) | Cenários e registro de execução |
@@ -132,6 +133,10 @@ O arquivo não é cifrado nem tem limpeza de pedidos antigos.
 Na volta, a resposta do usuário é avaliada antes de tudo: a recusa nunca reserva, e a sala originalmente pedida
 não é reservada no lugar da escolha, mesmo que tenha ficado livre. Se a lista de alternativas mudou, há nova pergunta.
 Ver [ADR-0010](docs/adr/0010-alternativa-ocupada-antes-da-resposta.md) e [ADR-0012](docs/adr/0012-resposta-do-usuario-prevalece.md).
+
+### Proteções da entrada do agente
+Por padrão, só atende a própria máquina e bloqueia chamadas com origem externa. Pedidos acima de **64 KB** recebem `413`,
+sem processamento nem gravação ([ADR-0015](docs/adr/0015-limite-de-tamanho-no-agente.md)). Não há autenticação (fora do escopo).
 
 ### Limitações dos SDKs, com evidência
 

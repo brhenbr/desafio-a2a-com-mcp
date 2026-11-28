@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from apoio import Processo, especialista, porta_livre, postar, reservar
+from apoio import Processo, codigo_do_envio, especialista, porta_livre, postar, reservar
 
 TRACE_ID = "4bf92f3577b34da6a3ce929d0e0e4736"
 TRACEPARENT = f"00-{TRACE_ID}-00f067aa0ba902b7-01"
@@ -274,6 +274,27 @@ class Vencimento(Base):
 
 
 class Entrada(Base):
+    def mensagem_com(self, tamanho_do_nome):
+        texto = pedido_de("sala-porao", 9, "A" * tamanho_do_nome)
+        mensagem = {"messageId": "m1", "role": "ROLE_USER", "parts": [{"text": texto}]}
+        return json.dumps({"jsonrpc": "2.0", "id": "1", "method": "SendMessage",
+                           "params": {"message": mensagem}}).encode()
+
+    def test_pedido_grande_demais_e_recusado_sem_gravar_nada(self):
+        url = f"http://127.0.0.1:{self.agente.porta}/a2a"
+        grande = self.mensagem_com(5_000_000)
+        pedacos = (grande[i:i + 8192] for i in range(0, len(grande), 8192))  # sem Content-Length
+        for corpo in (grande, pedacos, self.mensagem_com(70_000)):
+            self.assertEqual(codigo_do_envio(url, corpo, {"Content-Type": "application/json"}), 413)
+        self.assertFalse(self.arquivo.exists() and "AAAA" in self.arquivo.read_text())
+        self.assertEqual(self.gravador.chamadas, [])
+        self.verificar(self.tarefa(pedido_de("sala-porao", 9)), "COMPLETED")  # o agente segue atendendo
+
+    def test_pedido_abaixo_do_limite_e_aceito(self):
+        url = f"http://127.0.0.1:{self.agente.porta}/a2a"
+        corpo = self.mensagem_com(30_000)
+        self.assertEqual(codigo_do_envio(url, corpo, {"Content-Type": "application/json"}), 200)
+
     def test_cancel_e_list_nao_expoem_nem_alteram_pedidos(self):
         pausada = self.tarefa(pedido_de("sala-garagem", 14))
         self.assertIn("error", self.rpc("CancelTask", {"id": pausada["id"]}))

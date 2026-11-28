@@ -7,3 +7,4 @@
 | [Desenhos](diagramas/README.md) | Como o sistema funciona |
 | [Manual do produto](manual.md) | Como usar, integrar e manter no ar |
 | [Testes de aceitação](uat/README.md) | O produto faz o que foi combinado? |
+| [Diário do aluno](diario/README.md) | O que dá para aprender com este projeto |

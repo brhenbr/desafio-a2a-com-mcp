@@ -101,6 +101,19 @@ def postar(url: str, corpo: dict, cabecalhos: dict) -> tuple[int, dict]:
             return erro.code, json.loads(erro.read())
 
 
+def codigo_do_envio(url: str, corpo, cabecalhos: dict) -> int:
+    """Envia bytes (ou pedacos, sem declarar o tamanho) e devolve so o codigo HTTP."""
+    pedido = urllib.request.Request(url, corpo, cabecalhos, method="POST")
+    try:
+        with urllib.request.urlopen(pedido, timeout=60) as resposta:
+            resposta.read()
+            return resposta.status
+    except urllib.error.HTTPError as erro:
+        with erro:
+            erro.read()
+            return erro.code
+
+
 def mcp(porta: int, metodo: str, params: dict, nome: str | None = None, cabecalhos: dict | None = None):
     meta = {
         "io.modelcontextprotocol/protocolVersion": PROTOCOLO,

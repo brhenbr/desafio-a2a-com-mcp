@@ -1,6 +1,6 @@
 # ADR-0003: O que é publicado e o que fica local
 
-- **Situação:** aceita
+- **Situação:** aceita; a regra sobre o diário foi substituída pelo [ADR-0016](0016-diario-na-entrega.md)
 - **Data:** 2026-11-27
 
 ## Contexto

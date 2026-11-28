@@ -175,6 +175,7 @@ Para seguir um pedido, procure o código de rastreio (`trace-id`, o segundo trec
 | O agente não sobe e aponta erro no arquivo de pedidos | O arquivo está ilegível. Guarde uma cópia antes de movê-lo; sem ele, os pedidos antigos somem |
 | Todo pedido falha com "Nao foi possivel concluir" | Se o especialista está no ar e se `MCP_URL` está correto |
 | Resposta `403` | A chamada veio com endereço ou origem que não é da própria máquina |
+| Resposta `413` | O pedido passou do tamanho máximo: 64 KB no agente, cerca de 1 MB no especialista |
 
 ## 8. Segurança e limites
 
@@ -184,11 +185,14 @@ Para seguir um pedido, procure o código de rastreio (`trace-id`, o segundo trec
 - Comprovante cifrado e lacrado, com validade de 10 minutos, que o assistente nunca recebe.
 - Por padrão, acesso somente pela própria máquina, e bloqueio de chamadas vindas de páginas de outros endereços.
 - Listagem de pedidos desativada e números de pedido difíceis de adivinhar.
+- Limite de tamanho por pedido: 64 KB no agente e cerca de 1 MB no especialista.
 
 **O que não há**
 - **Identificação de usuários.** Quem alcançar o agente e souber o número de um pedido pode consultá-lo e respondê-lo.
   O especialista aceita reservas de qualquer programa da própria máquina.
+- **Limite de quantidade de chamadas.** Muitos pedidos pequenos continuam possíveis.
 - **Conexão cifrada** (HTTPS).
+- **Consulta a falhas conhecidas das bibliotecas** e teste de invasão por especialista: não foram feitos.
 - **Cifra do arquivo de pedidos.** O texto dos pedidos, com o nome do responsável, fica legível no disco.
 - **Reservas permanentes.** Elas ficam na memória do especialista.
 - **Várias cópias** de um mesmo programa trabalhando juntas.

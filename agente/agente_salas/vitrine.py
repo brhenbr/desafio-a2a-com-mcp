@@ -1,4 +1,4 @@
-"""O lado de fora: Agent Card, rotas A2A e as duas protecoes da entrada."""
+"""O lado de fora: Agent Card, rotas A2A e as protecoes da entrada."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ from .armazenamento import Gaveta
 from .ponte import PonteDeSalas
 
 ENDERECOS_LOCAIS = {"localhost", "127.0.0.1", "::1"}
+TAMANHO_MAXIMO = 64 * 1024  # um pedido legitimo tem poucas centenas de bytes
+DESCARTE_MAXIMO = 10 * 1024 * 1024  # acima disso, nem vale a pena terminar de ler
 
 
 def cartao(url: str) -> AgentCard:
@@ -80,8 +82,55 @@ class SomenteLocal:
         await self.app(scope, receive, send)
 
 
+class LimiteDeTamanho:
+    """Recusa pedidos grandes demais antes de qualquer processamento ou gravacao (ADR-0015)."""
+
+    def __init__(self, app, maximo: int = TAMANHO_MAXIMO) -> None:
+        self.app = app
+        self.maximo = maximo
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        corpo, recebidos, mais = bytearray(), 0, True
+        while mais:
+            mensagem = await receive()
+            if mensagem["type"] == "http.disconnect":
+                return
+            parte = mensagem.get("body", b"")
+            recebidos += len(parte)
+            mais = mensagem.get("more_body", False)
+            if recebidos <= self.maximo:
+                corpo += parte
+            elif recebidos > DESCARTE_MAXIMO:
+                break
+            # Acima do limite, o restante e lido e descartado: responder com dados ainda
+            # a caminho pode cortar a conexao antes de o cliente receber a recusa.
+
+        if recebidos > self.maximo:
+            aviso = b"Pedido grande demais"
+            cabecalhos = [(b"content-type", b"text/plain"), (b"content-length", str(len(aviso)).encode())]
+            await send({"type": "http.response.start", "status": 413, "headers": cabecalhos})
+            await send({"type": "http.response.body", "body": aviso})
+            return
+
+        entregue = False
+
+        async def receber_de_novo():
+            nonlocal entregue
+            if not entregue:
+                entregue = True
+                return {"type": "http.request", "body": bytes(corpo), "more_body": False}
+            return await receive()
+
+        await self.app(scope, receber_de_novo, send)
+
+
 def criar_app(ponte: PonteDeSalas, gaveta: Gaveta, url: str, somente_local: bool):
     ficha = cartao(url)
     tratador = Tratador(agent_executor=ponte, task_store=gaveta, agent_card=ficha)
     app = VersaoPadrao(Starlette(routes=create_agent_card_routes(ficha) + create_jsonrpc_routes(tratador, "/a2a")))
+    app = LimiteDeTamanho(app)
     return SomenteLocal(app) if somente_local else app
