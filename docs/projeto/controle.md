@@ -29,7 +29,7 @@ flowchart LR
 | H0.1 | Contrato lido: exemplos e corretor automático | ✅ |
 | H0.2 | Maior risco testado: pergunta de volta com comprovante lacrado | ✅ |
 | H0.3 | Primeiras decisões registradas | ✅ |
-| H0.4 | Primeiros desenhos escritos (falta conferir a exibição como imagem) | 🔨 |
+| H0.4 | Primeiros desenhos escritos (a conferência da exibição passou para a H7.4) | ✅ |
 | H0.5 | Controle do projeto | ✅ |
 | H0.6 | Diário do aluno iniciado | ✅ |
 
@@ -88,8 +88,9 @@ flowchart LR
 | H7.1 | Manual do produto | ⬜ |
 | H7.2 | README com as quatro seções exigidas | ⬜ |
 | H7.3 | Revisão do que vai ficar público (sem senhas nem dados pessoais) | ⬜ |
-| H7.4 | Teste a partir de uma cópia limpa, seguindo só o README | ⬜ |
-| H7.5 | Publicação no GitHub, **somente após aprovação** | 🔷 |
+| H7.4 | Desenhos conferidos como imagem e refeitos se necessário (hoje falham ao abrir no VS Code) | ⬜ |
+| H7.5 | Teste a partir de uma cópia limpa, seguindo só o README | ⬜ |
+| H7.6 | Publicação no GitHub, **somente após aprovação** | 🔷 |
 
 ## Decisões que virão
 | Quando | Pergunta |
