@@ -46,6 +46,21 @@ O README explicará o ajuste e mostrará a evidência.
 | Mensagem a um pedido encerrado | Recusada |
 | Pedido pausado, após reiniciar o agente, com armazenamento em arquivo | Consultado e retomado |
 
+## Tratar um sistema antigo como atual é um problema?
+Neste projeto, o risco é baixo. O agente só atende a versão 1.0, **com ou sem o ajuste**.
+Além da etiqueta, a versão antiga usa outros nomes de operação e outro formato de mensagem.
+
+| Sistema antigo simulado, sem etiqueta | Sem ajuste | Com ajuste |
+|---|---|---|
+| Operação com o nome antigo (`message/send`) | Recusado: operação não existe | Igual |
+| Caso artificial: nome novo com conteúdo antigo | Recusado: versão não aceita | Recusado: formato inválido |
+
+O que muda é o **motivo informado** em alguns casos de recusa, o que pode dificultar o diagnóstico.
+Foram simulados apenas esses dois casos.
+
+O ajuste deve ser reavaliado se o agente passar a atender mais de uma versão,
+ou se uma versão futura mudar o significado de uma mensagem sem mudar o formato.
+
 ## Pontos para a construção
 - No teste, a mensagem final de falha apareceu na situação do pedido, mas **não no histórico**.
   Como o desafio a exige no histórico, o agente terá de registrá-la ali.
