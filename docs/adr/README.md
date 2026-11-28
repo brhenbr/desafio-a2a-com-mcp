@@ -17,6 +17,7 @@ Uma decisão aceita não é reescrita. Se mudar, um novo ADR substitui o anterio
 | [0010](0010-alternativa-ocupada-antes-da-resposta.md) | Opções mudaram: perguntar de novo | Aceita |
 | [0011](0011-organizacao-instalacao-e-rede.md) | Organização do código, instalação e rede | Aceita |
 | [0012](0012-resposta-do-usuario-prevalece.md) | Na volta, a resposta do usuário vem primeiro | Aceita |
+| [0013](0013-comportamento-do-agente-fora-do-roteiro.md) | O agente nas situações não descritas | **Para revisão** |
 
 A partir do ADR-0005, cada registro também ensina o conceito: o que precisa ser feito,
 por que é um problema, prós e contras, e se vale resolver.

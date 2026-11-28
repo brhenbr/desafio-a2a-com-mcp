@@ -20,7 +20,7 @@ flowchart LR
     E6 --> E7["E7 Entrega"]
 
     classDef feito fill:#2e7d32,color:#fff,stroke:#1b5e20
-    class E0,E1,E2 feito
+    class E0,E1,E2,E3,E4,E5,E6 feito
 ```
 
 ## E0 · Fundação
@@ -54,35 +54,35 @@ flowchart LR
 ## E3 · Agente por dentro (cliente do especialista)
 | História | O agente precisa... | Verificações | Situação |
 |---|---|---|---|
-| H3.1 | descobrir as ferramentas antes de usá-las | roteiro do avaliador | ⬜ |
-| H3.2 | ler a versão da política | 25 (fecha no E4) | ⬜ |
-| H3.3 | repassar o código de rastreio em todas as conversas | roteiro do avaliador | ⬜ |
-| H3.4 | completar a ida e volta da pergunta, com resposta dada à mão | teste próprio | ⬜ |
+| H3.1 | descobrir as ferramentas antes de usá-las | roteiro do avaliador | ✅ |
+| H3.2 | ler a versão da política | 25 (fecha no E4) | ✅ |
+| H3.3 | repassar o código de rastreio em todas as conversas | roteiro do avaliador | ✅ |
+| H3.4 | completar a ida e volta da pergunta, com resposta dada à mão | teste próprio | ✅ |
 
 ## E4 · Agente por fora (vitrine para outros agentes)
 | História | Outro agente precisa... | Verificações | Situação |
 |---|---|---|---|
-| H4.1 | descobrir quem é o agente e o que ele faz | 21, 22, 23 | 🔷 |
-| H4.2 | fazer um pedido e acompanhar o andamento | 24, 25, 26 | ⬜ |
-| H4.3 | saber quando o pedido falhou | 35 | ⬜ |
+| H4.1 | descobrir quem é o agente e o que ele faz | 21, 22, 23 | ✅ |
+| H4.2 | fazer um pedido e acompanhar o andamento | 24, 25, 26 | ✅ |
+| H4.3 | saber quando o pedido falhou | 35 | ✅ |
 
 ## E5 · A ponte
 | História | O sistema precisa... | Verificações | Situação |
 |---|---|---|---|
-| H5.1 | pausar o pedido e mostrar as alternativas, sempre do mesmo jeito | 27, 28, 36 | 🔷 |
-| H5.2 | retomar com a escolha e insistir se ela for inválida | 29, 30 | 🔷 |
-| H5.3 | cancelar quando o usuário recusa | 32 | ⬜ |
-| H5.4 | não reabrir um pedido encerrado | 31 | ⬜ |
-| H5.5 | não misturar pedidos pausados nem mostrar o comprovante | 33, 34 | ⬜ |
-| H5.6 | manter os pedidos após reiniciar o agente, com os cuidados do ADR-0008 | teste próprio | ⬜ |
-| H5.7 | tratar comprovante vencido e alternativas que mudaram (ADR-0009 e 0010) | teste próprio | ⬜ |
+| H5.1 | pausar o pedido e mostrar as alternativas, sempre do mesmo jeito | 27, 28, 36 | ✅ |
+| H5.2 | retomar com a escolha e insistir se ela for inválida | 29, 30 | ✅ |
+| H5.3 | cancelar quando o usuário recusa | 32 | ✅ |
+| H5.4 | não reabrir um pedido encerrado | 31 | ✅ |
+| H5.5 | não misturar pedidos pausados nem mostrar o comprovante | 33, 34 | ✅ |
+| H5.6 | manter os pedidos após reiniciar o agente, com os cuidados do ADR-0008 | teste próprio | ✅ |
+| H5.7 | tratar comprovante vencido e alternativas que mudaram (ADR-0009 e 0010) | teste próprio | ✅ |
 
 ## E6 · Prova final
 | História | O que entrega | Situação |
 |---|---|---|
-| H6.1 | 36 de 36 verificações, com os dois programas recém-iniciados | ⬜ |
-| H6.2 | Roteiro do avaliador executado passo a passo (13 passos) | ⬜ |
-| H6.3 | Todos os critérios de aceite conferidos um a um | ⬜ |
+| H6.1 | 36 de 36 verificações, com os dois programas recém-iniciados | ✅ |
+| H6.2 | Roteiro do avaliador executado passo a passo (13 passos) | ✅ |
+| H6.3 | [Critérios de aceite conferidos um a um](aceite.md) (o do README fica para a E7) | ✅ |
 
 ## E7 · Entrega
 | História | O que entrega | Situação |
@@ -103,6 +103,13 @@ flowchart LR
 | E5 | Onde guardar os pedidos? | [ADR-0008](../adr/0008-onde-guardar-pedidos.md) | ✅ |
 | E5 | E se o comprovante vencer? | [ADR-0009](../adr/0009-comprovante-vencido.md) | ✅ |
 | E5 | E se as alternativas mudarem? | [ADR-0010](../adr/0010-alternativa-ocupada-antes-da-resposta.md) | ✅ |
+
+## Pendências abertas
+| Pendência | Quando |
+|---|---|
+| Revisar o [ADR-0013](../adr/0013-comportamento-do-agente-fora-do-roteiro.md) | antes da E7 |
+| Conexão cortada em 2 ocasiões nos testes, sem causa identificada ([detalhe](aceite.md#observações)) | decidir antes da E7 |
+| Limpeza dos pedidos antigos na gaveta | uso real (fora desta entrega) |
 
 ## Combinado de autonomia
 Construção sem acompanhamento até o fim da **E6** (ADR-0007 confirmado). Sem publicação.

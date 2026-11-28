@@ -1,6 +1,6 @@
 # Desenhos
 
-> Por enquanto, os desenhos mostram o **projeto planejado**. O código ainda não existe.
+> Os desenhos mostram o sistema **construído**. A exibição como imagem ainda será conferida (história H7.4).
 
 | Desenho | Responde |
 |---|---|
@@ -8,5 +8,4 @@
 | [2. Contêineres (C4 nível 2)](02-c4-conteineres.md) | Que partes existem e como conversam? |
 | [3. Vida de um pedido (estados)](03-estados-do-pedido.md) | Por quais situações um pedido passa? |
 | [4. A ponte (sequência)](04-sequencia-da-ponte.md) | Quem fala o quê, e em que ordem, quando a sala está ocupada? |
-
-O desenho de componentes (C4 nível 3) será feito quando o interior do agente for decidido.
+| [5. Componentes (C4 nível 3)](05-c4-componentes.md) | Que peças existem dentro de cada programa? |

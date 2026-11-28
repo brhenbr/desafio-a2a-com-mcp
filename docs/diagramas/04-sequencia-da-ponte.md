@@ -21,12 +21,15 @@ sequenceDiagram
 
     A->>G: escolha=sala-fusca (citando o pedido)
     Note over G: recupera o comprovante<br/>daquele pedido
+    G->>E: o que você sabe fazer?
+    E-->>G: ferramentas
     G->>E: chamada nº 2: mesmo pedido + escolha + comprovante intacto
     Note over E: confere o lacre e reserva
     E-->>G: reserva criada
     G-->>A: pedido concluído, com os dados da reserva
 ```
 
-**Onde está a ponte:** no momento em que a pergunta do especialista vira uma pausa do pedido (passos 5 a 6),
-e no momento em que o comprovante volta, sem alteração, junto com a escolha (passos 7 a 8).
+**Onde está a ponte:** no momento em que a pergunta do especialista vira uma pausa do pedido (depois da chamada nº 1),
+e no momento em que o comprovante volta, sem alteração, junto com a escolha (chamada nº 2).
+No código, os dois pontos estão marcados com `>>>` em `agente/agente_salas/ponte.py`.
 O comprovante **nunca** chega ao Assistente.
