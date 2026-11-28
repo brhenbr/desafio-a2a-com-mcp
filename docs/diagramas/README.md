@@ -1,6 +1,6 @@
 # Desenhos
 
-> Os desenhos mostram o sistema **construído**. A exibição como imagem ainda será conferida (história H7.4).
+> Os desenhos mostram o sistema **construído**. A exibição foi conferida no VS Code. No GitHub, falta conferir depois da publicação.
 
 | Desenho | Responde |
 |---|---|

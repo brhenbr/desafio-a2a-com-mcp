@@ -4,9 +4,9 @@ Documento gerado por `testes/uat.py`. Não edite à mão: gere de novo.
 
 | Item | Valor |
 |---|---|
-| Início | 2026-11-27 22:48 (horário da máquina) |
-| Duração | 12 minutos |
-| Versão do código (commit) | `ec5268c` |
+| Início | 2026-11-28 18:10 (horário da máquina) |
+| Duração | 11 minutos |
+| Versão do código (commit) | `038fd52` |
 | Ambiente | Windows 10, Python 3.14.6 |
 | Executado por | Claude Code (execução automatizada) |
 | Resultado | **17 de 17 cenários passaram** |
@@ -102,10 +102,10 @@ Documento gerado por `testes/uat.py`. Não edite à mão: gere de novo.
 | # | Ação | Esperado | Obtido | |
 |---|---|---|---|---|
 | 1 | Enviar `reservar sala=sala-porao inicio=2026-11-03T09:00:00-03:00 fim=2026-11-03T10:00:00-03:00 responsavel=Marty` | COMPLETED | COMPLETED: “Reserva res-0003 confirmada na sala-porao.” | ✅ |
-| 2 | Enviar nova mensagem ao pedido concluído | mensagem recusada com erro | Task cbf15358-bf69-4ba3-b0ab-0f46cd3dde62 is in terminal state: TASK_STATE_COMPLETED | ✅ |
+| 2 | Enviar nova mensagem ao pedido concluído | mensagem recusada com erro | Task df4e83e3-49f5-467e-b9d5-2dcca3acc230 is in terminal state: TASK_STATE_COMPLETED | ✅ |
 | 3 | Enviar `reservar sala=sala-garagem inicio=2026-11-03T14:00:00-03:00 fim=2026-11-03T15:00:00-03:00 responsavel=Marty` | INPUT_REQUIRED | INPUT_REQUIRED: “alternativas: sala-fusca, sala-mirante” | ✅ |
 | 4 | Enviar `escolha=recusar` | CANCELED | CANCELED: “Pedido cancelado: alternativas recusadas.” | ✅ |
-| 5 | Enviar nova mensagem ao pedido cancelado | mensagem recusada com erro | Task ff02bebc-c2e3-42ce-8b3c-71e395d64b8a is in terminal state: TASK_STATE_CANCELED | ✅ |
+| 5 | Enviar nova mensagem ao pedido cancelado | mensagem recusada com erro | Task 67bce158-3f14-4db7-8e1b-3c9bc59454fd is in terminal state: TASK_STATE_CANCELED | ✅ |
 
 **Resultado:** ✅ Passou
 
@@ -235,8 +235,9 @@ Documento gerado por `testes/uat.py`. Não edite à mão: gere de novo.
 | 3 | Tentar a operação cancelar | recusada, pedido continua pausado | TASK_STATE_INPUT_REQUIRED | ✅ |
 | 4 | Tentar listar todos os pedidos | nenhum pedido revelado | nenhum | ✅ |
 | 5 | Chamar como uma página de outro endereço | bloqueada (403) | 403 | ✅ |
-| 6 | Enviar `escolha=sala-fusca` | COMPLETED | COMPLETED: “Reserva res-0003 confirmada na sala-fusca.” | ✅ |
-| 7 | Procurar o comprovante em todas as respostas ao cliente | ausente | ausente em 6 respostas | ✅ |
+| 6 | Enviar um pedido de 5 MB ao agente | recusado (413), sem gravar nada | 413; arquivo de pedidos com 1602 e depois 1602 bytes | ✅ |
+| 7 | Enviar `escolha=sala-fusca` | COMPLETED | COMPLETED: “Reserva res-0003 confirmada na sala-fusca.” | ✅ |
+| 8 | Procurar o comprovante em todas as respostas ao cliente | ausente | ausente em 6 respostas | ✅ |
 
 **Resultado:** ✅ Passou
 

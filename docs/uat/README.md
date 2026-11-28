@@ -16,10 +16,17 @@ A aceitação cabe ao responsável pelo produto, depois de ler o registro.
 
 | Papel | Quem | Data | Decisão |
 |---|---|---|---|
-| Execução | Claude Code | 2026-11-27 | UAT-01 a UAT-18 passaram; UAT-19 pendente |
-| Aceitação | _(preencher)_ | _(preencher)_ | ☐ Aceito ☐ Aceito com ressalvas ☐ Não aceito |
+| Execução | Claude Code | 2026-11-28 | UAT-01 a UAT-17 no [registro](execucao.md); UAT-18 e UAT-19 em [manuais](manuais.md) |
+| Aceitação | Responsável pelo produto (`brhenbr`) | 2026-11-28 | ☒ **Aceito** |
 
-**Ressalvas:** _(preencher)_
+**Critério declarado pelo responsável:** "Se tudo que é crítico ao desafio passa, eu estou ok."
+
+**Sobre o momento da aceitação:** ela foi dada sobre o registro de 2026-11-27. Depois, o código recebeu o limite de
+tamanho (aprovado na mesma conversa) e os testes foram executados de novo. O resultado novo está no registro, para
+confirmar que o critério continua atendido.
+
+**Resultado da nova execução (2026-11-28):** UAT-01 a UAT-17 passaram. No UAT-18, a instalação passou, e um teste do
+projeto falhou uma vez, sem ser identificado.
 
 ## Pontos para avaliar na aceitação
 Os cenários passaram. Estes comportamentos aparecem no registro e merecem uma decisão consciente:
@@ -29,7 +36,7 @@ Os cenários passaram. Estes comportamentos aparecem no registro e merecem uma d
 | Mensagens de regra chegam com o prefixo técnico `Error executing tool reservar_sala:` | UAT-07, UAT-08 | O prefixo vem da biblioteca. O desafio o aceita, e o agente repassa a mensagem sem alterar |
 | Se as opções mudam, o sistema pergunta de novo | UAT-11 | Decisão do ADR-0010 |
 | Depois do prazo, a pessoa refaz o pedido | UAT-12 | Decisão do ADR-0009 |
-| Os desenhos ainda não foram conferidos | UAT-19 | Depende de olhar a tela |
+| Um teste do projeto falhou uma vez, sem ser identificado | UAT-18 | Surgiu depois da aceitação |
 
 ## Como executar de novo
 Instale os dois projetos (`uv sync` em `servidor-mcp/` e em `agente/`). Depois, na raiz:

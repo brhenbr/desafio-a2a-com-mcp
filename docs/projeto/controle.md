@@ -90,7 +90,7 @@ flowchart LR
 | H7.1 | Manual do produto | ✅ |
 | H7.2 | README com as quatro seções exigidas | ✅ |
 | H7.3 | Revisão do que vai ficar público (sem senhas nem dados pessoais) | ✅ |
-| H7.4 | Desenhos conferidos como imagem e refeitos se necessário ([UAT-19](../uat/manuais.md), depende do responsável) | 🔨 |
+| H7.4 | Desenhos conferidos no VS Code pelo responsável ([UAT-19](../uat/manuais.md); GitHub após a publicação) | ✅ |
 | H7.5 | Teste a partir de uma cópia limpa, seguindo só o README | ✅ |
 | H7.6 | Publicação no GitHub, **somente após aprovação** | 🔷 |
 | H7.7 | [Testes de aceitação](../uat/README.md) executados e registrados | ✅ |
@@ -112,6 +112,7 @@ flowchart LR
 | Pendência | Quando |
 |---|---|
 | Conexão cortada em 2 ocasiões nos testes, sem causa identificada ([detalhe](aceite.md#observações)) | aceita como pendência; seguir observando |
+| 1 teste falhou uma vez sem ser identificado e 1 conexão foi recusada ([detalhe](aceite.md#observações)) | informar o responsável antes do push |
 | Consulta a falhas conhecidas das bibliotecas: não feita, por decisão do responsável (tempo) | antes de uso real |
 | Limpeza dos pedidos antigos na gaveta | uso real (fora desta entrega) |
 

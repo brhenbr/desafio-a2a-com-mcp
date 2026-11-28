@@ -2,6 +2,9 @@
 
 Conferido em 2026-11-27.
 
+Atualizado em 2026-11-28, depois do limite de tamanho. As linhas sobre o Python 3.10 e 3.14.6 com 26 testes
+são da execução anterior a essa mudança.
+
 ## Como conferir de novo
 Instale os dois projetos (`uv sync` em `servidor-mcp/` e em `agente/`). Depois, na raiz, com as portas 7300 e 7301 livres:
 
@@ -15,7 +18,7 @@ cd testes && python -m unittest test_especialista test_agente
 |---|---|
 | Corretor do desafio | 36 de 36 |
 | Roteiro do avaliador, passos 2 a 13 | Sem falhas |
-| Testes próprios | 26 de 26 |
+| Testes próprios | 29 de 29 (com 1 falha intermitente, ver Observações) |
 | [Testes de aceitação](../uat/README.md) | UAT-01 a UAT-18 passaram; UAT-19 (desenhos) pendente |
 | Cópia limpa do repositório com Python 3.10.19 | As três provas acima passaram |
 | Python 3.14.6 | 26 de 26 testes. Roteiro: 1 execução interrompida no passo 13 (ver Observações), depois 26 seguidas sem falhas |
@@ -97,6 +100,19 @@ cd testes && python -m unittest test_especialista test_agente
   Depois, na etapa 7, o corte também não apareceu nos testes em cópia limpa nem na execução dos UATs.
   **A causa não foi identificada.** Também não foi descartado que ela esteja no nosso código.
   Se aparecer na correção, a execução pode falhar.
+
+### Depois do limite de tamanho (2026-11-28)
+
+| Ocorrência | O que se sabe |
+|---|---|
+| Um dos 29 testes falhou na primeira execução em um clone limpo | Foi uma conferência que não bateu (`failures=1`). O nome do teste **foi perdido**, porque a saída foi cortada na execução |
+| 1 conexão recusada (`WinError 10061`) em um envio de 5 MB em pedaços | Em 3.287 envios, em duas verificações. O registro do agente não mostrou erro interno. A primeira não anotou se o agente tinha acabado de reiniciar; a segunda, com essa anotação, não teve diferenças |
+
+Tentativas de reproduzir a falha do teste: 14 rodadas seguidas dos 29 testes no clone limpo, todas aprovadas.
+O teste das duas respostas simultâneas foi repetido 61 vezes, sem falhas. Com a sobreposição **forçada**, em seis
+combinações, a segunda resposta só foi tratada depois da primeira, com no máximo uma reserva.
+**As duas ocorrências continuam sem causa identificada.** Uma conexão recusada apareceria no teste como `errors`,
+e não como `failures`: por isso a segunda ocorrência não explica a primeira.
 
 ## Tempo de resposta
 | Medida (nesta máquina) | Valor |

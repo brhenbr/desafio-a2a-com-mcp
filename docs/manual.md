@@ -73,6 +73,9 @@ São no máximo três, da menor para a maior. Em caso de empate, vale a ordem al
 Se alguma opção for ocupada enquanto você decide, a Central **pergunta outra vez** com a lista atual,
 mesmo que a sua escolha continue livre. Se você recusar, nada é reservado.
 
+Se duas respostas ao mesmo pedido chegarem juntas, **vale a primeira**. Quem enviou a segunda recebe o
+resultado da primeira, mesmo que tenha pedido outra coisa. Confira o resultado devolvido.
+
 ## 3. Situações de um pedido
 
 | Situação | Significado | Aceita nova mensagem? |
@@ -200,5 +203,6 @@ Para seguir um pedido, procure o código de rastreio (`trace-id`, o segundo trec
 - Proteção testada para duas reservas do mesmo horário criadas no mesmo instante.
 
 **Problema conhecido:** durante os testes, no Windows, uma conexão foi cortada sem resposta em duas ocasiões.
-A causa não foi identificada ([detalhes](projeto/aceite.md#observações)). Se uma chamada cair,
+Houve também um teste que falhou uma vez sem ser identificado e uma conexão recusada em um teste de carga.
+As causas não foram identificadas ([detalhes](projeto/aceite.md#observações)). Se uma chamada cair,
 consulte o pedido ou a disponibilidade antes de repetir.

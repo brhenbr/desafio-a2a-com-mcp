@@ -173,7 +173,8 @@ Por isso o `CancelTask` é recusado antes, no request handler.
 
 ### Problema conhecido
 Durante os testes, no Windows, houve `ConnectionResetError` em duas ocasiões (uma chamada ao agente e uma ao servidor MCP).
-A causa não foi identificada e não está descartado que seja do projeto. Números das tentativas de reprodução em
+Mais tarde, um dos 29 testes próprios falhou uma vez em um clone limpo, sem que o teste fosse identificado, e houve uma conexão recusada em 3.287 envios de uma verificação do limite de tamanho.
+As causas não foram identificadas e não está descartado que sejam do projeto. Números das tentativas de reprodução em
 [critérios de aceite](docs/projeto/aceite.md#observações).
 
 ## Saída do validador
@@ -181,7 +182,7 @@ A causa não foi identificada e não está descartado que seja do projeto. Núme
 Execução em um clone limpo, seguindo os comandos acima:
 
 ```text
-trace-id desta execucao: be489ae014533e199ab349921cf13d51
+trace-id desta execucao: 51b3b9d89a8d8d0061acb8180207ab9d
 procure esse valor no stderr do servidor MCP para conferir a propagacao do traceparent.
 
 PASS 01 tools/list traz as tres tools

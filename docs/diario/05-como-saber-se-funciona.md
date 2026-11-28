@@ -38,6 +38,17 @@ Não reproduzir **não** quer dizer que foi resolvido: a primeira rodada de repe
 O erro fica anotado como pendência, com os números das tentativas, para que alguém o reconheça se aparecer.
 Também não se acrescentou uma repetição automática para escondê-lo.
 
+## Guarde a saída inteira
+Em outra ocasião, um teste falhou, e a saída tinha sido **cortada** para mostrar só o resumo. O nome do teste se perdeu.
+Foram precisas muitas repetições, e a falha não voltou.
+
+**Regra para levar:** ao executar testes, guarde o resultado completo. Resumir é para ler, não para registrar.
+
+## Disputa de tempo: force, não espere
+Para saber o que acontece quando duas respostas chegam juntas, repetir o teste dezenas de vezes diz pouco,
+porque a sobreposição perigosa pode quase nunca ocorrer. Atrasamos de propósito uma das respostas e **forçamos**
+a sobreposição. Assim deu para observar o comportamento: vale a primeira resposta.
+
 ## Onde se apoiar com cuidado
 Em dois pontos, o agente mexe em **partes internas** da biblioteca, que o autor dela pode mudar sem aviso.
 As proteções são duas: **travar a versão** e ter um **teste** que acusa se o comportamento mudar.
