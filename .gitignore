@@ -7,3 +7,6 @@ dist/
 
 # Diario do aluno: fica somente no computador local (ADR-0003)
 diario/
+
+# Pedidos guardados pelo agente (ADR-0008)
+.estado/

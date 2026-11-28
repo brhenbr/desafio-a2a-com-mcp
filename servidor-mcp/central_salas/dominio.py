@@ -29,7 +29,8 @@ class RegraViolada(Exception):
 
 def _instante(texto: str) -> datetime:
     try:
-        valor = datetime.fromisoformat(texto)
+        # o Python 3.10 nao entende o sufixo Z
+        valor = datetime.fromisoformat(texto[:-1] + "+00:00" if texto.endswith("Z") else texto)
     except ValueError:
         raise RegraViolada(DATA_INVALIDA) from None
     if valor.tzinfo is None:

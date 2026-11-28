@@ -104,6 +104,25 @@ class Vencimento(Base):
         self.assertEqual((status, resposta["error"]["code"]), (400, -32602))
 
 
+class Datas(Base):
+    def consultar(self, inicio, fim):
+        argumentos = {"sala": "sala-aquario", "inicio": inicio, "fim": fim}
+        _, resposta = mcp(
+            self.porta, "tools/call", {"name": "consultar_disponibilidade", "arguments": argumentos},
+            "consultar_disponibilidade",
+        )
+        return resposta["result"]
+
+    def test_horario_em_utc_e_convertido_para_sao_paulo(self):
+        self.assertFalse(self.consultar("2026-11-03T12:00:00Z", "2026-11-03T13:00:00Z").get("isError"))
+
+    def test_data_sem_fuso_ou_ilegivel_e_recusada(self):
+        for inicio in ("2026-11-03T09:00:00", "amanha"):
+            resultado = self.consultar(inicio, "2026-11-03T10:00:00-03:00")
+            self.assertTrue(resultado["isError"])
+            self.assertIn("Data invalida", resultado["content"][0]["text"])
+
+
 class Transporte(Base):
     def test_cabecalho_divergente_e_recusado(self):
         status, resposta = mcp(self.porta, "tools/list", {}, cabecalhos={"Mcp-Method": "tools/call"})
